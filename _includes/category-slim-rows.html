@@ -1,0 +1,27 @@
+{% if posts and posts.size > 0 %}
+  <div class="category-slim-list">
+    {% for post in posts %}
+      {% assign post_title = post.title | default: post.slug %}
+      <a class="category-slim-entry" href="{{ post.url | relative_url }}">
+        <div class="category-slim-copy">
+          <h2>{{ post_title | escape }}</h2>
+          {% if post.tags and post.tags.size > 0 %}
+            <div class="category-slim-tags">
+              {% for tag in post.tags %}
+                <span>{{ tag | escape }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        {% if post.date %}
+          <time class="category-slim-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        {% else %}
+          <span class="category-slim-date">ARTICLE</span>
+        {% endif %}
+        <span class="category-slim-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="muted">这个分类下面还没有文章。</p>
+{% endif %}

@@ -22,6 +22,8 @@ wide: true
   {% include category-monthly-archive.html %}
 {% elsif page.archive_style == 'title-list' %}
   {% include category-title-archive.html %}
+{% elsif page.archive_style == 'slim-rows' %}
+  {% include category-slim-rows.html %}
 {% elsif posts and posts.size > 0 %}
   <div class="category-mini-grid">
     {% for post in posts %}

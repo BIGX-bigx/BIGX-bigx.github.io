@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Categories
-description: "按照文章大类进行区分"
+description: "Classified by article categories"
 permalink: /categories/
 wide: true
 ---
@@ -22,7 +22,7 @@ wide: true
       {% if category_items.size > 0 or category_page.show_empty %}
         <a class="folder-card simple-card" href="{{ category_page.url | relative_url }}">
           <h2>{{ category_page.title | default: meta.title | default: category_name }}</h2>
-          <p>{{ category_page.description | default: meta.description | default: "暂无备注" }} · {{ category_items.size }} 篇</p>
+          <p>{{ category_page.description | default: meta.description | default: "暂无备注" }} · {{ category_items.size }} articles</p>
         </a>
       {% endif %}
     {% endfor %}

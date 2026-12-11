@@ -1,7 +1,7 @@
 ---
 layout: category
 title: speak freely
-description: "随想与随笔"
+description: "Discussions"
 permalink: /categories/speak-freely/
 category: "speak freely"
 archive_style: title-list

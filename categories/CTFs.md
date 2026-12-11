@@ -1,7 +1,7 @@
 ---
 layout: category
 title: CTFs
-description: "CTF题记"
+description: "challenge-reproduction"
 permalink: /categories/CTFs/
 category: CTFs
 archive_style: monthly

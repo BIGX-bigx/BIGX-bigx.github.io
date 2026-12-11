@@ -1,7 +1,7 @@
 ---
 layout: category
 title: "reproduce/replicate"
-description: "复现"
+description: "Replication"
 permalink: /categories/reproduce-replicate/
 category: "reproduce/replicate"
 note: "accumulate"

@@ -125,7 +125,7 @@
   }
 
   var revealTargets = document.querySelectorAll(
-    ".page-header, .home-hero > *, .topics-aside-card, .topics-toolbar, .topics-post-card, .folder-card, .category-mini-card, .web-note-folder-card, .archive-group"
+    ".page-header, .home-hero > *, .topics-aside-card, .topics-toolbar, .topics-post-card, .folder-card, .category-mini-card, .archive-group"
   );
 
   if (!reducedMotion && "IntersectionObserver" in window) {

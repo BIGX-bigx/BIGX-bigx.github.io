@@ -23,54 +23,25 @@ wide: true
 {% elsif page.archive_style == 'title-list' %}
   {% include category-title-archive.html %}
 {% elsif posts and posts.size > 0 %}
-  {% if page.group_by_folder %}
-    {% assign folder_groups = posts | group_by: "web_folder" | sort: "name" %}
-    <div class="web-note-folder-grid">
-      {% for folder in folder_groups %}
-        <section class="web-note-folder-card">
-          <h2>{{ folder.name | default: "WEB基础" }}</h2>
-          <p>{{ folder.items.size }} 篇文章</p>
-          <div class="web-note-mini-list">
-            {% assign folder_posts = folder.items | sort: "date" | reverse %}
-            {% for post in folder_posts %}
-              {% assign post_title = post.title %}
-              {% unless post_title %}
-                {% assign post_title = post.slug %}
-              {% endunless %}
-              <a href="{{ post.url | relative_url }}">
-                <span>{{ post_title }}</span>
-                {% if post.date %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>{% endif %}
-              </a>
+  <div class="category-mini-grid">
+    {% for post in posts %}
+      {% assign post_title = post.title | default: post.slug %}
+      <a class="category-mini-card" href="{{ post.url | relative_url }}">
+        <div class="mini-card-top">
+          {% if post.date %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>{% else %}<span>ARTICLE</span>{% endif %}
+        </div>
+        <h2>{{ post_title }}</h2>
+        {% if post.tags and post.tags.size > 0 %}
+          <div class="mini-tags">
+            {% for tag in post.tags %}
+              <span>{{ tag }}</span>
             {% endfor %}
           </div>
-          <span class="read-link">Read</span>
-        </section>
-      {% endfor %}
-    </div>
-  {% else %}
-    <div class="category-mini-grid">
-      {% for post in posts %}
-        {% assign post_title = post.title %}
-        {% unless post_title %}
-          {% assign post_title = post.slug %}
-        {% endunless %}
-        <a class="category-mini-card" href="{{ post.url | relative_url }}">
-          <div class="mini-card-top">
-            {% if post.date %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>{% else %}<span>ARTICLE</span>{% endif %}
-          </div>
-          <h2>{{ post_title }}</h2>
-          {% if post.tags and post.tags.size > 0 %}
-            <div class="mini-tags">
-              {% for tag in post.tags %}
-                <span>{{ tag }}</span>
-              {% endfor %}
-            </div>
-          {% endif %}
-          <span class="read-link">Read</span>
-        </a>
-      {% endfor %}
-    </div>
-  {% endif %}
+        {% endif %}
+        <span class="read-link">Read</span>
+      </a>
+    {% endfor %}
+  </div>
 {% else %}
   <p class="muted">这个分类下面还没有文章。</p>
 {% endif %}
